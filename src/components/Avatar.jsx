@@ -3,10 +3,23 @@ import {TwitterContext} from "../utils/context.js";
 
 const Avatar = ({size}) => {
 
-    const {user} = useContext(TwitterContext)
+    const {user, changeAvatar, changeName} = useContext(TwitterContext)
 
     return (
-        <img className={`user-avatar ${size || ''}`} src={user.avatar} alt={user.name}/>
+        <img
+            onClick={() => {
+                const url = prompt("Enter Avatar URL");
+                changeAvatar(url);
+            }}
+
+            onContextMenu={(e) => {
+                e.preventDefault();
+                const name = prompt('Enter your name');
+                changeName(name)
+            }}
+
+            className={`user-avatar ${size || ''}`}
+            src={user.avatar} alt={user.name}/>
     );
 };
 
