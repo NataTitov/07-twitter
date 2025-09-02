@@ -2,6 +2,7 @@ import './App.css'
 import Navigation from "./components/Navigation.jsx";
 import Body from "./components/Body.jsx";
 import {useState} from "react";
+import {TwitterContext} from "./utils/context.js";
 
 
 function App() {
@@ -16,12 +17,14 @@ function App() {
         following: 20,
     });
 
-  return (
-    <div className={'app'}>
-        <Navigation user={user}/>
-        <Body user={user} stats={stats}/>
-    </div>
-  )
+    return (
+        <div className={'app'}>
+            <TwitterContext.Provider value={{user: user, stats: stats}}>
+                <Navigation/>
+                <Body/>
+            </TwitterContext.Provider>
+        </div>
+    )
 }
 
 export default App
